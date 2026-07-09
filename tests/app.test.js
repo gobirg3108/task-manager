@@ -1,0 +1,32 @@
+const request = require("supertest");
+const app = require("../src/app");
+
+describe("Task Manager API", () => {
+  test("GET / should return welcome message", async () => {
+    const response = await request(app).get("/");
+
+    expect(response.statusCode).toBe(200);
+
+    expect(response.body).toEqual({
+      message: "Welcome to Task Manager API",
+    });
+  });
+
+  test("GET /health should return OK", async () => {
+    const response = await request(app).get("/health");
+
+    expect(response.statusCode).toBe(200);
+
+    expect(response.body).toEqual({
+      status: "OK",
+    });
+  });
+
+  test("GET / Version ", async () => {
+    const response = await request(app).get("/version");
+
+    expect(response.statusCode).toBe(200);
+
+    expect(response.body).toEqual({ version: "1.0.0" });
+  });
+});
